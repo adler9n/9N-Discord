@@ -9,10 +9,10 @@
   <a href="https://www.tampermonkey.net/">
     <img src="https://img.shields.io/badge/Get-Tampermonkey-34F5A4?style=for-the-badge&logo=tampermonkey&logoColor=black" alt="Get Tampermonkey">
   </a>
-  <a href="https://raw.githubusercontent.com/YOUR-USERNAME/9N-Discord/main/9N%20Discord%201.0.0.js">
+  <a href="https://raw.githubusercontent.com/adler9n/9N-Discord/main/9N%20Discord%201.0.0.js">
     <img src="https://img.shields.io/badge/Install-9N%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Install 9N Discord">
   </a>
-  <a href="https://github.com/YOUR-USERNAME/9N-Discord">
+  <a href="https://github.com/adler9n/9N-Discord">
     <img src="https://img.shields.io/badge/View-GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="View on GitHub">
   </a>
 </p>
