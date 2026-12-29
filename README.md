@@ -1,131 +1,151 @@
 <div align="center">
 
-<img src="assets/Banner.png" alt="9N Discord — Advanced Message Manager" width="100%">
+<img src="assets/Banner.png" alt="9N Discord, a message manager for Discord Web" width="100%">
 
-<br>
+<br><br>
 
-[![Install with Tampermonkey](https://img.shields.io/badge/INSTALL%20USERSCRIPT-34F5A4?style=for-the-badge&logo=tampermonkey&logoColor=071B16)](https://raw.githubusercontent.com/adler9n/9N-Discord/main/9N%20Discord%201.0.0.js)
-[![Get Tampermonkey](https://img.shields.io/badge/GET%20TAMPERMONKEY-10251D?style=for-the-badge&logo=tampermonkey&logoColor=34F5A4)](https://www.tampermonkey.net/)
-[![Source](https://img.shields.io/badge/VIEW%20SOURCE-10251D?style=for-the-badge&logo=github&logoColor=34F5A4)](https://github.com/adler9n/9N-Discord)
+<a href="https://raw.githubusercontent.com/adler9n/9N-Discord/main/9n-discord.user.js"><img src="https://img.shields.io/badge/⚡_INSTALL_NOW-34F5A4?style=for-the-badge&logoColor=071B16" alt="Install 9N Discord" height="44"></a>
+&nbsp;
+<a href="https://www.tampermonkey.net/"><img src="https://img.shields.io/badge/GET_TAMPERMONKEY-10251D?style=for-the-badge&logo=tampermonkey&logoColor=34F5A4" alt="Get Tampermonkey" height="44"></a>
 
-<br>
+<br><br>
 
-**Filter · Manage · Clean**
+![Version](https://img.shields.io/badge/version-1.0.0-34F5A4?style=flat-square&labelColor=10251D)
+![License](https://img.shields.io/badge/license-MIT-34F5A4?style=flat-square&labelColor=10251D)
+![Platform](https://img.shields.io/badge/platform-Discord_Web-5865F2?style=flat-square&labelColor=10251D)
+![Stars](https://img.shields.io/github/stars/adler9n/9N-Discord?style=flat-square&color=34F5A4&labelColor=10251D)
 
-*A userscript for managing your Discord message history.*
+### Clean your Discord history. Stay in control.
 
-![Version](https://img.shields.io/badge/version-1.0.0-34F5A4?style=flat-square)
-![License](https://img.shields.io/badge/license-MIT-34F5A4?style=flat-square)
-![Platform](https://img.shields.io/badge/platform-Discord%20Web-5865F2?style=flat-square)
+An emerald-glass userscript for bulk-managing your messages and cleaning up after a hacked account.
+
+[Features](#-features) • [Install](#-installation) • [Usage](#-usage) • [Hacked account](#-hacked-account-recovery) • [Safety](#-safety) • [فارسی](#-فارسی)
 
 </div>
 
 ---
+
+> [!CAUTION]
+> Deletion is **permanent**. Automating a user account is against Discord's Terms of Service and **can get your account banned**. Use it at your own risk, and only on content you are allowed to delete.
 
 ## ✦ Features
 
-| Feature | Description |
-|---|---|
-| **Target selection** | Set author, server, and channel IDs, or use the current context buttons. |
-| **Advanced filters** | Filter by text, regular expression, links, files, and pinned-message settings. |
-| **Date & ID ranges** | Narrow the search with message IDs and date/time boundaries. |
-| **Archive import** | Import a supported `messages/index.json` archive. |
-| **Spam cleanup** | Scan recent or date-bounded activity, optionally using supplied text and an archive index. |
-| **Progress & logs** | Follow operation progress, results, and errors in the activity log. |
-| **Adjustable delays** | Configure search and deletion delays. |
-| **Streamer mode** | Redact selected sensitive interface values while streaming. |
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🎯 Precise targeting
+Pick an author, server or channel, or fill them from the page you're on.
+
+### 🔍 Deep filters
+Text, regular expression, links, files, pinned messages, date and message-ID ranges.
+
+### 🛡️ Hacked account cleanup
+Finds repeated spam or your pasted text, and asks before deleting each group.
+
+</td>
+<td width="50%" valign="top">
+
+### 📦 Archive import
+Load `messages/index.json` to reach chats from your Discord data package.
+
+### 📊 Live progress
+Progress bar, time estimate, color-coded log and adjustable delays.
+
+### 🕶️ Streamer mode
+Hides IDs and message contents in the window while you share your screen.
+
+</td>
+</tr>
+</table>
 
 ## 🚀 Installation
 
-### 1. Install Tampermonkey
+1. Install [**Tampermonkey**](https://www.tampermonkey.net/) in your desktop browser. Some browsers also need **Developer mode** or **Allow User Scripts** turned on for extensions.
+2. Click [**Install 9N Discord**](https://raw.githubusercontent.com/adler9n/9N-Discord/main/9n-discord.user.js), then confirm in Tampermonkey.
+3. Open [**Discord Web**](https://discord.com/app) and refresh. Click the green bubble in the bottom corner.
 
-Install the official Tampermonkey extension for your browser:
+<details>
+<summary><b>Manual installation</b></summary>
+<br>
 
-<div align="center">
+Copy the contents of [`9n-discord.user.js`](9n-discord.user.js), create a new script in the Tampermonkey dashboard, paste, and save.
 
-[![Download Tampermonkey](https://img.shields.io/badge/DOWNLOAD%20TAMPERMONKEY-34F5A4?style=for-the-badge&logo=tampermonkey&logoColor=071B16)](https://www.tampermonkey.net/)
+</details>
+
+## 🧭 Usage
+
+```mermaid
+flowchart LR
+    A([Open the bubble]) --> B[Choose target]
+    B --> C[Set filters]
+    C --> D[Delete messages]
+    D --> E{Check preview}
+    E -- Confirm --> F([Deleting])
+    E -- Cancel --> B
+```
+
+Press **Stop** at any time. Messages already deleted cannot be restored.
+
+## 🚑 Hacked account recovery
+
+> [!IMPORTANT]
+> **Secure the account first:** change your password, turn on two-factor authentication, remove unknown Authorized Apps and Devices, and scan your computer for malware.
+
+Open **Hacked account cleanup**, then choose what fits:
+
+| Situation | What to set |
+|---|---|
+| Recent hack | Keep the default look-back of 72 hours. |
+| Old hack | Set **From date** and **To date**. |
+| You know the spam text | Paste a distinctive part of it. |
+| You don't remember it | Leave it empty. Messages with links, files or `@everyone` repeated in 3+ chats are found. |
+| Closed DMs | Add `messages/index.json` from your data package. |
+
+## ⚠️ Limitations
+
+- **Call history cannot be deleted.** Discord marks call entries as non-deletable system messages.
+- Very large date ranges may be cut off. Run shorter ranges to check the rest.
+- Discord updates can break the script at any time.
+
+## 🔐 Safety
+
+- Your **authorization token is as sensitive as your password**. Never share it, and never post it in an issue or screenshot.
+- Read the source before installing, and install only from this repository.
+- Streamer mode is a helper, not a guarantee. Check screenshots before sharing.
+
+## 🇮🇷 فارسی
+
+<div dir="rtl">
+
+**9N Discord** یه اسکریپت برای مدیریت و حذف گروهی پیام‌های خودت توی دیسکورد وبه.
+
+۱. افزونهٔ Tampermonkey رو نصب کن.
+۲. روی دکمهٔ نصب بالای صفحه بزن و تأیید کن.
+۳. دیسکورد وب رو رفرش کن و روی حباب سبز گوشهٔ صفحه بزن.
+
+**اگه اکانتت هک شده:** اول رمز رو عوض کن و تأیید دومرحله‌ای رو فعال کن، بعد از بخش Hacked account cleanup استفاده کن.
+
+**توجه:** حذف پیام‌ها برگشت‌پذیر نیست و استفاده از این ابزار ممکنه باعث بن شدن اکانت بشه.
 
 </div>
 
-After installation, make sure the extension is enabled.
+## 🤝 Contributing
 
-### 2. Install 9N Discord
+Ideas and bug reports are welcome in [**Issues**](https://github.com/adler9n/9N-Discord/issues). Include your browser, the steps, and the log with private data removed.
 
-Click the installation link below. It opens the raw userscript file from this repository. Tampermonkey should display its userscript installation page.
+## 🙏 Credits
 
-<div align="center">
+Built on [**Undiscord**](https://github.com/victornpb/undiscord) by [victornpb](https://github.com/victornpb). Modified and maintained by [**adler9n**](https://github.com/adler9n).
 
-[![Install 9N Discord](https://img.shields.io/badge/INSTALL%209N%20DISCORD-34F5A4?style=for-the-badge&logo=discord&logoColor=071B16)](https://raw.githubusercontent.com/adler9n/9N-Discord/main/9N%20Discord%201.0.0.js)
-
-</div>
-
-Review the script details, then choose **Install** in Tampermonkey.
-
-### 3. Open Discord
-
-1. Open [Discord Web](https://discord.com/app) in your desktop browser.
-2. Confirm that Tampermonkey is enabled.
-3. Open the userscript manager and verify that **9N Discord** is enabled.
-4. Open the 9N Discord interface and review the selected target and filters before starting an operation.
-
-### Manual installation
-
-If the install link does not open Tampermonkey:
-
-1. Open the [raw userscript file](https://raw.githubusercontent.com/adler9n/9N-Discord/main/9N%20Discord%201.0.0.js).
-2. Copy its contents.
-3. Open the Tampermonkey dashboard and create a new userscript.
-4. Replace the editor contents with the copied script.
-5. Save the script and make sure it is enabled.
-
-## ⚙️ Usage overview
-
-1. Choose the target author, server, or channel.
-2. Set any filters and date/message-ID boundaries you need.
-3. Review the matching criteria carefully.
-4. Start the operation and monitor the activity log.
-5. Use **Stop** if you need to interrupt an active operation.
-
-For spam-cleanup workflows, review the scan options and results before confirming any deletion.
-
-## ⚠️ Safety & important notes
-
-> **Deletion can be permanent.** Always verify the target and filters before starting. Use the tool only for content you are authorized to manage.
-
-- Review the source code before installing or running it.
-- The script includes an authorization-token field and a button that can fill it from the current browser session. Treat Discord authentication tokens like passwords.
-- Never send your token to anyone, include it in an issue, or publish screenshots/logs that expose it.
-- Do not install modified copies from untrusted sources.
-- This project is independent and is not affiliated with, endorsed by, or sponsored by Discord.
-- You are responsible for following Discord's Terms and applicable rules.
-
-## 🧩 Compatibility
-
-- Discord Web in a supported desktop browser.
-- Tampermonkey installed and enabled.
-- The userscript currently declares matches for Discord web app, channel, and login URLs. Compatibility can change as Discord updates its website.
-
-## 🐛 Issues & contributions
-
-Found a bug or have an improvement?
-
-- [Open an issue](https://github.com/adler9n/9N-Discord/issues)
-- Include steps to reproduce the problem and your browser/version.
-- Remove tokens, account identifiers, private messages, and other sensitive information from reports and screenshots.
-
-## 📄 License
-
-Distributed under the [MIT License](LICENSE).
-
-## 👤 Author
-
-**adler9n** · [GitHub profile](https://github.com/adler9n)
+This project is not affiliated with or endorsed by Discord. Distributed under the [MIT License](LICENSE).
 
 ---
 
 <div align="center">
 
-**9N Discord**  
-*Take control of your Discord message history.*
+**If 9N Discord helped you, leave a ⭐**
+
+Made with 💚 by [adler9n](https://github.com/adler9n)
 
 </div>
