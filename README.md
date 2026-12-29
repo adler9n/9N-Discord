@@ -1,139 +1,131 @@
-# 9N Discord
+<div align="center">
 
-<p align="center">
-  <strong>Advanced Discord Message Manager</strong><br>
-  Filter, manage, and clean up Discord messages with a powerful userscript.
-</p>
+<img src="assets/banner.png" alt="9N Discord — Advanced Message Manager" width="100%">
 
-<p align="center">
-  <a href="https://www.tampermonkey.net/">
-    <img src="https://img.shields.io/badge/Get-Tampermonkey-34F5A4?style=for-the-badge&logo=tampermonkey&logoColor=black" alt="Get Tampermonkey">
-  </a>
-  <a href="https://raw.githubusercontent.com/adler9n/9N-Discord/main/9N%20Discord%201.0.0.js">
-    <img src="https://img.shields.io/badge/Install-9N%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Install 9N Discord">
-  </a>
-  <a href="https://github.com/adler9n/9N-Discord">
-    <img src="https://img.shields.io/badge/View-GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="View on GitHub">
-  </a>
-</p>
+<br>
 
-<p align="center">
-  <em>Take control of your Discord message history.</em>
-</p>
+[![Install with Tampermonkey](https://img.shields.io/badge/INSTALL%20USERSCRIPT-34F5A4?style=for-the-badge&logo=tampermonkey&logoColor=071B16)](https://raw.githubusercontent.com/adler9n/9N-Discord/main/9N%20Discord%201.0.0.js)
+[![Get Tampermonkey](https://img.shields.io/badge/GET%20TAMPERMONKEY-10251D?style=for-the-badge&logo=tampermonkey&logoColor=34F5A4)](https://www.tampermonkey.net/)
+[![Source](https://img.shields.io/badge/VIEW%20SOURCE-10251D?style=for-the-badge&logo=github&logoColor=34F5A4)](https://github.com/adler9n/9N-Discord)
+
+<br>
+
+**Filter · Manage · Clean**
+
+*A userscript for managing your Discord message history.*
+
+![Version](https://img.shields.io/badge/version-1.0.0-34F5A4?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-34F5A4?style=flat-square)
+![Platform](https://img.shields.io/badge/platform-Discord%20Web-5865F2?style=flat-square)
+
+</div>
 
 ---
 
-## ✨ Features
+## ✦ Features
 
-- **Advanced Message Filtering** — Filter messages by author, channel, server, text, regex, links, files, and pinned status.
-- **Date & ID Range Selection** — Narrow down messages using dates and message IDs.
-- **Bulk Message Management** — Select and manage matching messages.
-- **Spam Cleanup** — Scan for suspicious or unwanted messages.
-- **Archive Support** — Import supported message archives.
-- **Progress & Activity Log** — Monitor operations and their progress.
-- **Customizable Settings** — Adjust search and deletion delays.
-- **Streamer Mode** — Keep sensitive interface details less visible while streaming.
+| Feature | Description |
+|---|---|
+| **Target selection** | Set author, server, and channel IDs, or use the current context buttons. |
+| **Advanced filters** | Filter by text, regular expression, links, files, and pinned-message settings. |
+| **Date & ID ranges** | Narrow the search with message IDs and date/time boundaries. |
+| **Archive import** | Import a supported `messages/index.json` archive. |
+| **Spam cleanup** | Scan recent or date-bounded activity, optionally using supplied text and an archive index. |
+| **Progress & logs** | Follow operation progress, results, and errors in the activity log. |
+| **Adjustable delays** | Configure search and deletion delays. |
+| **Streamer mode** | Redact selected sensitive interface values while streaming. |
 
 ## 🚀 Installation
 
-### Step 1 — Install Tampermonkey
+### 1. Install Tampermonkey
 
-First, install the Tampermonkey extension for your browser.
+Install the official Tampermonkey extension for your browser:
 
-<p align="center">
-  <a href="https://www.tampermonkey.net/">
-    <img src="https://img.shields.io/badge/Download-Tampermonkey-34F5A4?style=for-the-badge&logo=tampermonkey&logoColor=black" alt="Download Tampermonkey">
-  </a>
-</p>
+<div align="center">
 
-Available for Chrome, Microsoft Edge, Firefox, Safari, and other supported browsers.
+[![Download Tampermonkey](https://img.shields.io/badge/DOWNLOAD%20TAMPERMONKEY-34F5A4?style=for-the-badge&logo=tampermonkey&logoColor=071B16)](https://www.tampermonkey.net/)
 
-### Step 2 — Install 9N Discord
+</div>
 
-Once Tampermonkey is installed and enabled, use the button below:
+After installation, make sure the extension is enabled.
 
-<p align="center">
-  <a href="https://raw.githubusercontent.com/adler9n/9N-Discord/main/9N%20Discord%201.0.0.js">
-    <img src="https://img.shields.io/badge/INSTALL%20SCRIPT-9N%20DISCORD-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Install 9N Discord">
-  </a>
-</p>
+### 2. Install 9N Discord
 
-Tampermonkey should open the userscript installation page. Review the script and click **Install**.
+Click the installation link below. It opens the raw userscript file from this repository. Tampermonkey should display its userscript installation page.
 
-### Step 3 — Open Discord
+<div align="center">
 
-1. Open Discord in your browser.
-2. Make sure Tampermonkey is enabled.
-3. Open the userscript dashboard to confirm that 9N Discord is installed.
-4. Open the script interface and review its settings before using it.
+[![Install 9N Discord](https://img.shields.io/badge/INSTALL%209N%20DISCORD-34F5A4?style=for-the-badge&logo=discord&logoColor=071B16)](https://raw.githubusercontent.com/adler9n/9N-Discord/main/9N%20Discord%201.0.0.js)
 
-That's it!
+</div>
 
-### Manual Installation
+Review the script details, then choose **Install** in Tampermonkey.
 
-If the installation button doesn't work:
+### 3. Open Discord
 
-1. Open the [9N Discord JavaScript file](https://github.com/YOUR-USERNAME/9N-Discord/blob/main/9N%20Discord%201.0.0.js).
-2. Download the file.
-3. Open the Tampermonkey dashboard.
-4. Create a new script.
-5. Paste the script contents into the editor.
-6. Save it and enable the script.
+1. Open [Discord Web](https://discord.com/app) in your desktop browser.
+2. Confirm that Tampermonkey is enabled.
+3. Open the userscript manager and verify that **9N Discord** is enabled.
+4. Open the 9N Discord interface and review the selected target and filters before starting an operation.
 
-## 🖥️ Preview
+### Manual installation
 
-<p align="center">
-  <em>Screenshots coming soon.</em>
-</p>
+If the install link does not open Tampermonkey:
 
-<!-- Add screenshots to the assets folder and uncomment these lines:
-<p align="center">
-  <img src="assets/preview-main.png" width="85%" alt="Main interface">
-</p>
-<p align="center">
-  <img src="assets/preview-filters.png" width="85%" alt="Advanced filters">
-</p>
--->
+1. Open the [raw userscript file](https://raw.githubusercontent.com/adler9n/9N-Discord/main/9N%20Discord%201.0.0.js).
+2. Copy its contents.
+3. Open the Tampermonkey dashboard and create a new userscript.
+4. Replace the editor contents with the copied script.
+5. Save the script and make sure it is enabled.
 
-## ⚠️ Important Security & Usage Notice
+## ⚙️ Usage overview
 
-- Review the source code before installing or running the script.
-- Never share your Discord authentication token with anyone.
-- Never post screenshots or logs containing authentication credentials or private information.
-- Message deletion may be permanent and cannot necessarily be undone.
-- Use the tool only on accounts and content you are authorized to manage.
-- This is an independent community project and is not affiliated with or endorsed by Discord.
-- Users are responsible for complying with Discord's Terms of Service and applicable rules.
+1. Choose the target author, server, or channel.
+2. Set any filters and date/message-ID boundaries you need.
+3. Review the matching criteria carefully.
+4. Start the operation and monitor the activity log.
+5. Use **Stop** if you need to interrupt an active operation.
 
-## 🛠️ Compatibility
+For spam-cleanup workflows, review the scan options and results before confirming any deletion.
 
-- A supported desktop browser
-- Tampermonkey
-- Discord Web
+## ⚠️ Safety & important notes
 
-Compatibility may change as Discord and browser APIs evolve.
+> **Deletion can be permanent.** Always verify the target and filters before starting. Use the tool only for content you are authorized to manage.
 
-## 🤝 Contributing
+- Review the source code before installing or running it.
+- The script includes an authorization-token field and a button that can fill it from the current browser session. Treat Discord authentication tokens like passwords.
+- Never send your token to anyone, include it in an issue, or publish screenshots/logs that expose it.
+- Do not install modified copies from untrusted sources.
+- This project is independent and is not affiliated with, endorsed by, or sponsored by Discord.
+- You are responsible for following Discord's Terms and applicable rules.
 
-Contributions, suggestions, and bug reports are welcome!
+## 🧩 Compatibility
 
-If you find an issue, please open a GitHub Issue with:
-- A clear description of the problem
-- Steps to reproduce it
-- Browser and version
-- Screenshots with all sensitive information removed
+- Discord Web in a supported desktop browser.
+- Tampermonkey installed and enabled.
+- The userscript currently declares matches for Discord web app, channel, and login URLs. Compatibility can change as Discord updates its website.
 
-## 📜 License
+## 🐛 Issues & contributions
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+Found a bug or have an improvement?
+
+- [Open an issue](https://github.com/adler9n/9N-Discord/issues)
+- Include steps to reproduce the problem and your browser/version.
+- Remove tokens, account identifiers, private messages, and other sensitive information from reports and screenshots.
+
+## 📄 License
+
+Distributed under the [MIT License](LICENSE).
 
 ## 👤 Author
 
-**adler9n**
+**adler9n** · [GitHub profile](https://github.com/adler9n)
 
 ---
 
-<p align="center">
-  <strong>9N Discord</strong><br>
-  <em>Built for better message management.</em>
-</p>
+<div align="center">
+
+**9N Discord**  
+*Take control of your Discord message history.*
+
+</div>
