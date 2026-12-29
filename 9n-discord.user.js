@@ -1397,17 +1397,26 @@ body.n9discord-pick-message.after [id^="message-content-"]:hover::after {
 	    const ids = new Set((await api('/users/@me/channels') || []).map(c => c.id));
 	    if (indexFile) Object.keys(JSON.parse(await indexFile.text())).forEach(id => ids.add(id.replace(/^c/, '')));
 	    let n = 0;
+	    const guilds = $('input#spamGuilds').checked ? await api('/users/@me/guilds') || [] : [];
+	    const total = ids.size + guilds.length;
+	    let done = 0;
+	    const step = () => {
+	      for (const bar of [ui.progressMain, ui.progressIcon]) { bar.max = total || 1; bar.value = done; }
+	      ui.percent.textContent = `Scanning: ${Math.round(done / (total || 1) * 100)}% (${done}/${total} places)`;
+	    };
+	    step();
 	    for (const id of ids) {
 	      if (!n9Core.state.running) return;
 	      label = `Chat ${++n}/${ids.size}`;
 	      await searchAll(`/channels/${id}`);
+	      done++; step();
 	    }
 
 	    if ($('input#spamGuilds').checked) {
-	      const guilds = await api('/users/@me/guilds') || [];
 	      for (let i = 0; i < guilds.length && n9Core.state.running; i++) {
 	        label = `Server ${i + 1}/${guilds.length}`;
 	        await searchAll(`/guilds/${guilds[i].id}`);
+	        done++; step();
 	      }
 	    }
 	    if (!n9Core.state.running) return;
