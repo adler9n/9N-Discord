@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            9N Discord
 // @description     Bulk delete messages in a Discord channel or DM
-// @version         1.1.0
+// @version         1.2.0
 // @author          adler9n
 // @namespace       https://github.com/adler9n
 // @homepageURL     https://github.com/adler9n
@@ -20,7 +20,7 @@
 	'use strict';
 
 	/* rollup-plugin-baked-env */
-	const VERSION = "1.1.0";
+	const VERSION = "1.2.0";
 
 	var uiCss = (`
 #n9discord { --bg:#0f1b24; --card:#172835; --deep:#0a141b; --line:#274152; --txt:#eefaf8; --mut:#9fbcc4; --mint:#5eead4; --coral:#ff7a70;
@@ -1376,7 +1376,7 @@ body.n9discord-pick-message.after [id^="message-content-"]:hover::after {
 	    const snow = ms => (BigInt(Math.max(ms - 1420070400000, 0)) << 22n).toString();
 	    const query = `author_id=${me.id}&min_id=${snow(since)}&max_id=${snow(until)}&sort_by=timestamp&sort_order=desc`;
 	    // Live line: which place and page is being read, so a long one does not look frozen
-	    let label = '', status;
+	    let label = '', status, onPage = () => {};
 	    const show = text => {
 	      if (!status) status = createElement('div', { class: 'log log-info' });
 	      status.textContent = text;
@@ -1389,6 +1389,7 @@ body.n9discord-pick-message.after [id^="message-content-"]:hover::after {
 	        const data = await api(`${path}/messages/search?${query}&offset=${offset}`);
 	        if (!data || !data.messages || !data.messages.length) return;
 	        data.messages.forEach(c => keep(c.find(m => m.hit) || c[0]));
+	        onPage(Math.min((offset + 25) / (data.total_results || 1), 0.99));
 	        if (offset + 25 >= data.total_results) return;
 	        if (offset >= 975) return log.warn('Too many messages in one place. Use a shorter date range to check the rest.');
 	      }
@@ -1400,11 +1401,12 @@ body.n9discord-pick-message.after [id^="message-content-"]:hover::after {
 	    const guilds = $('input#spamGuilds').checked ? await api('/users/@me/guilds') || [] : [];
 	    const total = ids.size + guilds.length;
 	    let done = 0;
-	    const step = () => {
-	      for (const bar of [ui.progressMain, ui.progressIcon]) { bar.max = total || 1; bar.value = done; }
-	      ui.percent.textContent = `Scanning: ${Math.round(done / (total || 1) * 100)}% (${done}/${total} places)`;
+	    const step = (part = 0) => {
+	      for (const bar of [ui.progressMain, ui.progressIcon]) { bar.max = total || 1; bar.value = done + part; }
+	      ui.percent.textContent = `Scanning: ${((done + part) / (total || 1) * 100).toFixed(1)}% (${done}/${total} places)`;
 	    };
 	    step();
+	    onPage = step;
 	    for (const id of ids) {
 	      if (!n9Core.state.running) return;
 	      label = `Chat ${++n}/${ids.size}`;
