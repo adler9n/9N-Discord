@@ -19,7 +19,7 @@
 
 An emerald-glass userscript for bulk-managing your messages and cleaning up after a hacked account.
 
-[Features](#-features) • [Install](#-installation) • [Usage](#-usage) • [Hacked account](#-hacked-account-recovery) • [Safety](#-safety) • [فارسی](#-فارسی) • [Deutsch](#-deutsch)
+[Features](#-features) • [Install](#-installation) • [Usage](#-usage) • [Hacked account](#-hacked-account-recovery) • [Safety](#-safety) • [English](#-english) • [فارسی](#-فارسی) • [Deutsch](#-deutsch)
 
 </div>
 
@@ -114,6 +114,12 @@ Open **Hacked account cleanup**, then choose what fits:
 - Read the source before installing, and install only from this repository.
 - Streamer mode is a helper, not a guarantee. Check screenshots before sharing.
 
+## 🇬🇧 English
+
+<div align="center">
+<img src="assets/english.svg" alt="9N Discord quick guide in English" width="100%">
+</div>
+
 ## 🇮🇷 فارسی
 
 <div align="center">
@@ -142,6 +148,14 @@ Open **Hacked account cleanup**, then choose what fits:
 
 ## 🇩🇪 Deutsch
 
+<div align="center">
+<img src="assets/deutsch.svg" alt="9N Discord Kurzanleitung auf Deutsch" width="100%">
+</div>
+
+<details>
+<summary><b>Textversion</b></summary>
+<br>
+
 **9N Discord** ist ein Userscript, mit dem du deine eigenen Nachrichten in Discord Web verwalten und gesammelt löschen kannst.
 
 ### Schnellstart
@@ -156,6 +170,8 @@ Open **Hacked account cleanup**, then choose what fits:
 
 > [!CAUTION]
 > Gelöschte Nachrichten lassen sich **nicht wiederherstellen**. Die Automatisierung eines Benutzerkontos verstößt gegen die Nutzungsbedingungen von Discord und **kann zur Sperrung deines Kontos führen**. Die Nutzung erfolgt auf eigenes Risiko.
+
+</details>
 
 ## 🤝 Contributing
 
