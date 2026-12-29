@@ -19,7 +19,7 @@
 
 An emerald-glass userscript for bulk-managing your messages and cleaning up after a hacked account.
 
-[Features](#-features) • [Install](#-installation) • [Usage](#-usage) • [Hacked account](#-hacked-account-recovery) • [Safety](#-safety) • [فارسی](#-فارسی)
+[Features](#-features) • [Install](#-installation) • [Usage](#-usage) • [Hacked account](#-hacked-account-recovery) • [Safety](#-safety) • [فارسی](#-فارسی) • [Deutsch](#-deutsch)
 
 </div>
 
@@ -116,6 +116,14 @@ Open **Hacked account cleanup**, then choose what fits:
 
 ## 🇮🇷 فارسی
 
+<div align="center">
+<img src="assets/persian.svg" alt="راهنمای فارسی 9N Discord" width="100%">
+</div>
+
+<details>
+<summary><b>نسخهٔ متنی</b></summary>
+<br>
+
 <div dir="rtl">
 
 **9N Discord** یه اسکریپت برای مدیریت و حذف گروهی پیام‌های خودت توی دیسکورد وبه.
@@ -130,13 +138,30 @@ Open **Hacked account cleanup**, then choose what fits:
 
 </div>
 
+</details>
+
+## 🇩🇪 Deutsch
+
+**9N Discord** ist ein Userscript, mit dem du deine eigenen Nachrichten in Discord Web verwalten und gesammelt löschen kannst.
+
+### Schnellstart
+
+1. Installiere die Erweiterung [Tampermonkey](https://www.tampermonkey.net/).
+2. Klicke oben auf **Install Now** und bestätige die Installation.
+3. Lade Discord Web neu und klicke auf die grüne Blase unten in der Ecke.
+
+### Wenn dein Konto gehackt wurde
+
+Ändere zuerst dein Passwort und aktiviere die Zwei-Faktor-Authentifizierung. Entferne unbekannte autorisierte Apps und Geräte und prüfe deinen Computer auf Schadsoftware. Nutze danach den Bereich **Hacked account cleanup**.
+
+> [!CAUTION]
+> Gelöschte Nachrichten lassen sich **nicht wiederherstellen**. Die Automatisierung eines Benutzerkontos verstößt gegen die Nutzungsbedingungen von Discord und **kann zur Sperrung deines Kontos führen**. Die Nutzung erfolgt auf eigenes Risiko.
+
 ## 🤝 Contributing
 
 Ideas and bug reports are welcome in [**Issues**](https://github.com/adler9n/9N-Discord/issues). Include your browser, the steps, and the log with private data removed.
 
 ## 🙏 Credits
-
-Built on [**Undiscord**](https://github.com/victornpb/undiscord) by [victornpb](https://github.com/victornpb). Modified and maintained by [**adler9n**](https://github.com/adler9n).
 
 This project is not affiliated with or endorsed by Discord. Distributed under the [MIT License](LICENSE).
 
