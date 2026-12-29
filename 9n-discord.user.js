@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            9N Discord
 // @description     Bulk delete messages in a Discord channel or DM
-// @version         1.0.0
+// @version         1.1.0
 // @author          adler9n
 // @namespace       https://github.com/adler9n
 // @homepageURL     https://github.com/adler9n
@@ -20,7 +20,7 @@
 	'use strict';
 
 	/* rollup-plugin-baked-env */
-	const VERSION = "1.0.0";
+	const VERSION = "1.1.0";
 
 	var uiCss = (`
 #n9discord { --bg:#0f1b24; --card:#172835; --deep:#0a141b; --line:#274152; --txt:#eefaf8; --mut:#9fbcc4; --mint:#5eead4; --coral:#ff7a70;
@@ -99,6 +99,21 @@
 #n9d-btn.running { background: linear-gradient(145deg,#ffa3ac,#ff6577); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { #n9discord { background: #0a1f18; } }
 @media (prefers-reduced-motion: reduce) { #n9discord button { transition: none; } }
+/* ---- modern fields ---- */
+#n9discord .dates { display: grid; grid-template-columns: 1fr; gap: 2px; }
+#n9discord .field input:not([type="checkbox"]):not([type="range"]), #n9discord .field textarea { height: 44px; padding: 0 14px; border-radius: 14px; background: var(--deep); transition: border-color .15s, box-shadow .15s; }
+#n9discord .field textarea { height: auto; padding: 10px 14px; }
+#n9discord .field input:hover, #n9discord .field textarea:hover { border-color: rgba(52,245,164,.45); }
+#n9discord .field input:focus, #n9discord .field textarea:focus { outline: none; border-color: var(--mint); box-shadow: 0 0 0 4px rgba(52,245,164,.16); }
+#n9discord .field input[type="date"], #n9discord .field input[type="datetime-local"] { color-scheme: dark; cursor: pointer; font-variant-numeric: tabular-nums; }
+#n9discord input::-webkit-calendar-picker-indicator { cursor: pointer; padding: 6px; border-radius: 8px; background-color: rgba(52,245,164,.16); }
+#n9discord .field input[type="file"] { height: auto; padding: 6px; border-style: dashed; font-size: 12px; cursor: pointer; }
+#n9discord input[type="file"]::file-selector-button { margin-right: 10px; padding: 7px 14px; border: 0; border-radius: 999px; background: var(--mint); color: #032417; font-weight: 700; cursor: pointer; }
+#n9discord .check input[type="checkbox"] { appearance: none; -webkit-appearance: none; flex-shrink: 0; position: relative; width: 38px; height: 22px; margin: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--deep); cursor: pointer; transition: background .2s; }
+#n9discord .check input[type="checkbox"]::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--mut); transition: transform .2s; }
+#n9discord .check input[type="checkbox"]:checked { background: var(--mint); }
+#n9discord .check input[type="checkbox"]:checked::after { transform: translateX(16px); background: #032417; }
+@media (prefers-reduced-motion: reduce) { #n9discord input, #n9discord input::after { transition: none !important; } }
 `);
 
 
@@ -147,7 +162,7 @@
 <label class="field">messages/index.json<input id="importJsonInput" type="file" accept=".json"></label>
 </details>
 <details><summary>Hacked account cleanup</summary>
-<label class="field">Look back (hours)<input id="spamHours" type="number" value="72" min="1" max="720"></label><label class="field">Old hack? From date<input id="spamFrom" type="date"></label><label class="field">To date<input id="spamTo" type="date"></label><label class="field">Paste the hacker's text (optional)<textarea id="spamText" rows="4" dir="auto" priv></textarea></label><label class="field">Closed DMs: messages/index.json (optional)<input id="spamIndex" type="file" accept=".json"></label><label class="check"><input id="spamGuilds" type="checkbox" checked>Also scan servers</label><button id="scanSpam" type="button">Find spam</button><div class="field">Change your password first.</div>
+<div class="dates"><label class="field">From date<input id="spamFrom" type="date"></label><label class="field">To date (empty = today)<input id="spamTo" type="date"></label></div><label class="field">Paste the hacker's text (optional)<textarea id="spamText" rows="4" dir="auto" priv></textarea></label><label class="field">Closed DMs: messages/index.json (optional)<input id="spamIndex" type="file" accept=".json"></label><label class="check"><input id="spamGuilds" type="checkbox" checked>Also scan servers</label><button id="scanSpam" type="button">Find spam</button><div class="field">Change your password first.</div>
 </details>
 <details ><summary>Advanced</summary>
 <label class="field">Search delay: <div id="searchDelayValue" style="display:inline">30000ms</div><input id="searchDelay" type="range" value="30000" min="100" max="60000" step="100"></label><label class="field">Delete delay: <div id="deleteDelayValue" style="display:inline">1000ms</div><input id="deleteDelay" type="range" value="1000" min="50" max="10000" step="50"></label><div class="field">Authorization token<div class="pair"><input id="token" type="text" autocomplete="off" spellcheck="false" priv><button id="getToken" type="button">Fill</button></div></div>
@@ -1066,6 +1081,7 @@ body.n9discord-pick-message.after [id^="message-content-"]:hover::after {
 	  $('button#start').onclick = startAction;
 	  $('button#stop').onclick = stopAction;
 	  $('button#scanSpam').onclick = scanSpam;
+	  ui.n9discordWindow.querySelectorAll('input[type="date"], input[type="datetime-local"]').forEach(el => el.onclick = () => el.showPicker?.());
 	  $('button#clear').onclick = () => ui.logArea.innerHTML = '';
 	  $('button#getAuthor').onclick = () => $('input#authorId').value = getAuthorId();
 	  $('button#getGuild').onclick = () => {
@@ -1296,11 +1312,11 @@ body.n9discord-pick-message.after [id^="message-content-"]:hover::after {
 	  if (n9Core.state.running) return log.error('Already running!');
 	  const token = $('input#token').value.trim() || fillToken();
 	  if (!token) return;
-	  const hours = Math.min(Math.max(parseInt($('input#spamHours').value) || 72, 1), 720);
 	  const from = $('input#spamFrom').value, to = $('input#spamTo').value;
-	  const since = from ? new Date(from + 'T00:00').getTime() : Date.now() - hours * 3.6e6;
-	  const until = to ? new Date(to + 'T23:59:59').getTime() : Date.now();
-	  if (!(since < until)) return log.error('"From date" must be before "To date". For an old hack, fill both.');
+	  if (!from) return log.error('Choose a "From date" first.');
+	  const since = new Date(from + 'T00:00').getTime();
+	  const until = to ? new Date(to + 'T23:59:59.999').getTime() : Date.now();
+	  if (!(since < until)) return log.error('"From date" must be before "To date".');
 	  const clean = t => t.toLowerCase().replace(/\s+/g, ' ').trim();
 	  const needle = clean($('textarea#spamText').value);
 	  const indexFile = $('input#spamIndex').files[0];
@@ -1311,14 +1327,24 @@ body.n9discord-pick-message.after [id^="message-content-"]:hover::after {
 	  n9Core.onStart(n9Core.state, n9Core.stats);
 	  ui.logArea.innerHTML = '';
 
+	  // Search is rate limited: keep a gap between searches and widen it when Discord pushes back
+	  let gap = 2500, nextAt = 0;
 	  const api = async path => {
+	    const isSearch = path.includes('/messages/search');
 	    while (n9Core.state.running) {
+	      if (isSearch) await wait(Math.max(0, nextAt - Date.now()));
 	      const r = await fetch('https://discord.com/api/v9' + path, { headers: { Authorization: token } });
 	      if (r.status === 429 || r.status === 202) {
 	        const w = ((await r.json()).retry_after || 5) * 1000;
-	        log.warn(`Waiting ${Math.ceil(w / 1000)}s...`);
+	        if (r.status === 429) gap = Math.min(gap + 750, 10000);
+	        log.verb(r.status === 429 ? `Discord asked to slow down, waiting ${Math.ceil(w / 1000)}s...` : `Discord is still indexing, waiting ${Math.ceil(w / 1000)}s...`);
 	        await wait(w + 500);
 	        continue;
+	      }
+	      if (isSearch) {
+	        const empty = r.headers.get('x-ratelimit-remaining') === '0';
+	        const reset = (Number(r.headers.get('x-ratelimit-reset-after')) || 0) * 1000;
+	        nextAt = Date.now() + Math.max(gap, empty ? reset + 300 : 0);
 	      }
 	      if (r.status === 400 || r.status === 403 || r.status === 404) { log.verb('Skipped a chat that cannot be searched.'); return null; }
 	      if (!r.ok) throw new Error(`Discord API responded with status ${r.status}`);
@@ -1338,7 +1364,6 @@ body.n9discord-pick-message.after [id^="message-content-"]:hover::after {
 	    const searchAll = async path => {
 	      for (let offset = 0; n9Core.state.running; offset += 25) {
 	        const data = await api(`${path}/messages/search?${query}&offset=${offset}`);
-	        await wait(2000);
 	        if (!data || !data.messages || !data.messages.length) return;
 	        data.messages.forEach(c => keep(c.find(m => m.hit) || c[0]));
 	        if (offset + 25 >= data.total_results) return;
