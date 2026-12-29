@@ -65,6 +65,7 @@
 #n9discord .log-success { color: var(--mint); }
 #n9discord .log-warn { color: #ffd479; }
 #n9discord .log-error { color: var(--coral); }
+#n9discord .log-pause { margin: 6px 0; padding: 8px 12px; border-radius: 12px; background: rgba(143,208,255,.12); color: #8fd0ff; }
 #n9discord.redact x:not(:active) { color: transparent !important; background: #2c4657; border-radius: 4px; user-select: none; }
 #n9discord.redact [priv] { -webkit-text-security: disc; }
 #n9d-btn { position: fixed; right: 18px; bottom: 18px; z-index: 2147483000; width: 66px; height: 66px; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 50% 50% 10px 50%; background: var(--brand-9n, #5eead4); color: #05201c !important; box-shadow: 0 12px 30px rgba(0,20,25,.55); }
@@ -456,8 +457,7 @@
 	      w = w || this.options.searchDelay; // Fix retry_after 0
 	      this.stats.throttledCount++;
 	      this.stats.throttledTotalTime += w;
-	      log.warn(`This channel isn't indexed yet. Waiting ${w}ms for discord to index it...`);
-	      await wait(w);
+	      await pauseNotice(w, 'Discord is still preparing this search');
 	      return await this.search();
 	    }
 
@@ -471,11 +471,7 @@
 	        this.stats.throttledTotalTime += w;
 	        this.options.searchDelay += w; // increase delay
 	        w = this.options.searchDelay;
-	        log.warn(`Being rate limited by the API for ${w}ms! Increasing search delay...`);
-	        this.printStats();
-	        log.verb(`Cooling down for ${w * 2}ms before retrying...`);
-
-	        await wait(w * 2);
+	        await pauseNotice(w * 2);
 	        return await this.search();
 	      }
 	      else {
@@ -584,10 +580,7 @@
 	        this.stats.throttledCount++;
 	        this.stats.throttledTotalTime += w;
 	        this.options.deleteDelay = w; // increase delay
-	        log.warn(`Being rate limited by the API for ${w}ms! Adjusted delete delay to ${this.options.deleteDelay}ms.`);
-	        this.printStats();
-	        log.verb(`Cooling down for ${w * 2}ms before retrying...`);
-	        await wait(w * 2);
+	        await pauseNotice(w * 2);
 	        return 'RETRY';
 	      } else {
 	        const body = await resp.text();
@@ -1170,6 +1163,20 @@ body.n9discord-pick-message.after [id^="message-content-"]:hover::after {
 	  if (type==='error') console.error(PREFIX, ...Array.from(args));
 	}
 
+	// One calm line with a countdown, reused for every Discord pause, so it does not look like a crash
+	async function pauseNotice(ms, reason = 'Discord limits how fast this can go') {
+	  let line = ui.logArea.querySelector('.log-pause');
+	  if (!line) line = createElement('div', { class: 'log log-pause' });
+	  ui.logArea.appendChild(line);
+	  if (ui.autoScroll.checked) line.scrollIntoView(false);
+	  for (let left = Math.ceil(ms / 1000); left > 0; left--) {
+	    line.textContent = `⏳ ${reason}. Continuing in ${left}s. This is normal, nothing is broken.`;
+	    await wait(Math.min(ms, 1000));
+	    ms -= 1000;
+	  }
+	  line.textContent = '✓ Short pause finished, still working.';
+	}
+
 	function setupN9DiscordCore() {
 
 	  n9Core.onStart = (state, stats) => {
@@ -1337,8 +1344,7 @@ body.n9discord-pick-message.after [id^="message-content-"]:hover::after {
 	      if (r.status === 429 || r.status === 202) {
 	        const w = ((await r.json()).retry_after || 5) * 1000;
 	        if (r.status === 429) gap = Math.min(gap + 750, 10000);
-	        log.verb(r.status === 429 ? `Discord asked to slow down, waiting ${Math.ceil(w / 1000)}s...` : `Discord is still indexing, waiting ${Math.ceil(w / 1000)}s...`);
-	        await wait(w + 500);
+	        await pauseNotice(w + 500, r.status === 429 ? undefined : 'Discord is still preparing this search');
 	        continue;
 	      }
 	      if (isSearch) {
