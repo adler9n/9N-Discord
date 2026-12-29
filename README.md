@@ -53,7 +53,7 @@ Available for Chrome, Microsoft Edge, Firefox, Safari, and other supported brows
 Once Tampermonkey is installed and enabled, use the button below:
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/YOUR-USERNAME/9N-Discord/main/9N%20Discord%201.0.0.js">
+  <a href="https://raw.githubusercontent.com/adler9n/9N-Discord/main/9N%20Discord%201.0.0.js">
     <img src="https://img.shields.io/badge/INSTALL%20SCRIPT-9N%20DISCORD-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Install 9N Discord">
   </a>
 </p>
