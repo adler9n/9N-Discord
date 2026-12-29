@@ -1335,12 +1335,20 @@ body.n9discord-pick-message.after [id^="message-content-"]:hover::after {
 	  ui.logArea.innerHTML = '';
 
 	  // Search is rate limited: keep a gap between searches and widen it when Discord pushes back
-	  let gap = 2500, nextAt = 0;
+	  let gap = 2500, nextAt = 0, netFails = 0;
 	  const api = async path => {
 	    const isSearch = path.includes('/messages/search');
 	    while (n9Core.state.running) {
 	      if (isSearch) await wait(Math.max(0, nextAt - Date.now()));
-	      const r = await fetch('https://discord.com/api/v9' + path, { headers: { Authorization: token } });
+	      let r;
+	      try {
+	        r = await fetch('https://discord.com/api/v9' + path, { headers: { Authorization: token }, signal: AbortSignal.timeout(30000) });
+	      } catch (err) {
+	        if (++netFails > 3) throw new Error('Discord is not answering. Check your connection or VPN and try again.');
+	        await pauseNotice(5000, 'No answer from Discord, trying again');
+	        continue;
+	      }
+	      netFails = 0;
 	      if (r.status === 429 || r.status === 202) {
 	        const w = ((await r.json()).retry_after || 5) * 1000;
 	        if (r.status === 429) gap = Math.min(gap + 750, 10000);
@@ -1367,8 +1375,17 @@ body.n9discord-pick-message.after [id^="message-content-"]:hover::after {
 
 	    const snow = ms => (BigInt(Math.max(ms - 1420070400000, 0)) << 22n).toString();
 	    const query = `author_id=${me.id}&min_id=${snow(since)}&max_id=${snow(until)}&sort_by=timestamp&sort_order=desc`;
+	    // Live line: which place and page is being read, so a long one does not look frozen
+	    let label = '', status;
+	    const show = text => {
+	      if (!status) status = createElement('div', { class: 'log log-info' });
+	      status.textContent = text;
+	      ui.logArea.appendChild(status);
+	      if (ui.autoScroll.checked) status.scrollIntoView(false);
+	    };
 	    const searchAll = async path => {
 	      for (let offset = 0; n9Core.state.running; offset += 25) {
+	        show(`${label}: reading page ${offset / 25 + 1}, ${found.length} of your messages found so far...`);
 	        const data = await api(`${path}/messages/search?${query}&offset=${offset}`);
 	        if (!data || !data.messages || !data.messages.length) return;
 	        data.messages.forEach(c => keep(c.find(m => m.hit) || c[0]));
@@ -1382,18 +1399,20 @@ body.n9discord-pick-message.after [id^="message-content-"]:hover::after {
 	    let n = 0;
 	    for (const id of ids) {
 	      if (!n9Core.state.running) return;
-	      log.verb(`Scanning chat ${++n}/${ids.size}`);
+	      label = `Chat ${++n}/${ids.size}`;
 	      await searchAll(`/channels/${id}`);
 	    }
 
 	    if ($('input#spamGuilds').checked) {
 	      const guilds = await api('/users/@me/guilds') || [];
 	      for (let i = 0; i < guilds.length && n9Core.state.running; i++) {
-	        log.verb(`Scanning server ${i + 1}/${guilds.length}`);
+	        label = `Server ${i + 1}/${guilds.length}`;
 	        await searchAll(`/guilds/${guilds[i].id}`);
 	      }
 	    }
 	    if (!n9Core.state.running) return;
+
+	    show(`Scan finished. Checking ${found.length} messages for spam...`);
 
 	    const groups = new Map();
 	    for (const m of new Map(found.map(x => [x.id, x])).values()) {
