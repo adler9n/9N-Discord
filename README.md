@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.png" alt="9N Discord — Advanced Message Manager" width="100%">
+<img src="assets/Banner.png" alt="9N Discord — Advanced Message Manager" width="100%">
 
 <br>
 
