@@ -1,211 +1,139 @@
 # 9N Discord
 
-### Take control of your Discord messages.
+<p align="center">
+  <strong>Advanced Discord Message Manager</strong><br>
+  Filter, manage, and clean up Discord messages with a powerful userscript.
+</p>
 
-A powerful and customizable Discord userscript designed for bulk message deletion, advanced message filtering, and cleaning up spam after a compromised account.
+<p align="center">
+  <a href="https://www.tampermonkey.net/">
+    <img src="https://img.shields.io/badge/Get-Tampermonkey-34F5A4?style=for-the-badge&logo=tampermonkey&logoColor=black" alt="Get Tampermonkey">
+  </a>
+  <a href="https://raw.githubusercontent.com/YOUR-USERNAME/9N-Discord/main/9N%20Discord%201.0.0.js">
+    <img src="https://img.shields.io/badge/Install-9N%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Install 9N Discord">
+  </a>
+  <a href="https://github.com/YOUR-USERNAME/9N-Discord">
+    <img src="https://img.shields.io/badge/View-GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="View on GitHub">
+  </a>
+</p>
 
-Built for users who want more control over their Discord message history.
+<p align="center">
+  <em>Take control of your Discord message history.</em>
+</p>
 
 ---
 
 ## ✨ Features
 
-### 🗑️ Bulk Message Deletion
-- Delete multiple messages automatically.
-- Target messages by author.
-- Clean up server channels and direct messages.
-- Select specific message ID ranges.
-- Preview messages before deletion.
-- Stop the deletion process at any time.
-
-### 🔎 Advanced Filtering
-- Filter messages by text content.
-- Regular expression support.
-- Find messages containing links.
-- Find messages containing attachments.
-- Choose whether pinned messages should be included.
-- Filter messages by date and message ID.
-
-### 🛡️ Spam & Account Cleanup
-- Scan recent messages for suspicious spam.
-- Detect repeated spam messages.
-- Search through direct messages and servers.
-- Support for cleaning up messages after an account compromise.
-- Optional Discord data archive import.
-
-### ⚙️ Advanced Controls
-- Adjustable search delay.
-- Adjustable deletion delay.
-- Automatic rate-limit handling.
-- Retry failed deletion requests.
-- Live activity logs.
-- Real-time progress tracking.
-
-### 🎨 Modern User Interface
-- Dark emerald glass interface.
-- Draggable and resizable window.
-- Floating quick-access button.
-- Streamer mode for hiding sensitive information.
-- Auto-scroll logs.
-- Responsive layout.
-
----
-
-## 📸 Preview
-
-<!-- Add your screenshots here -->
-
-| Main Interface | Advanced Settings |
-|:---:|:---:|
-| Add screenshot here | Add screenshot here |
-
-| Message Filters | Cleanup Logs |
-|:---:|:---:|
-| Add screenshot here | Add screenshot here |
-
----
+- **Advanced Message Filtering** — Filter messages by author, channel, server, text, regex, links, files, and pinned status.
+- **Date & ID Range Selection** — Narrow down messages using dates and message IDs.
+- **Bulk Message Management** — Select and manage matching messages.
+- **Spam Cleanup** — Scan for suspicious or unwanted messages.
+- **Archive Support** — Import supported message archives.
+- **Progress & Activity Log** — Monitor operations and their progress.
+- **Customizable Settings** — Adjust search and deletion delays.
+- **Streamer Mode** — Keep sensitive interface details less visible while streaming.
 
 ## 🚀 Installation
 
-### Requirements
+### Step 1 — Install Tampermonkey
 
-- A desktop browser compatible with Discord Web.
-- A userscript manager such as Tampermonkey.
-- Access to your Discord account.
+First, install the Tampermonkey extension for your browser.
 
-### Setup
+<p align="center">
+  <a href="https://www.tampermonkey.net/">
+    <img src="https://img.shields.io/badge/Download-Tampermonkey-34F5A4?style=for-the-badge&logo=tampermonkey&logoColor=black" alt="Download Tampermonkey">
+  </a>
+</p>
 
-1. Install [Tampermonkey](https://www.tampermonkey.net/).
-2. Open the Tampermonkey dashboard.
-3. Create a new userscript.
-4. Copy the contents of `9N Discord 1.0.0.js`.
-5. Paste the script into the editor.
-6. Save the script.
-7. Open [Discord Web](https://discord.com/app).
-8. Open a channel or direct message.
-9. Click the floating 9N button.
+Available for Chrome, Microsoft Edge, Firefox, Safari, and other supported browsers.
 
-You're ready to go!
+### Step 2 — Install 9N Discord
 
----
+Once Tampermonkey is installed and enabled, use the button below:
 
-## 📖 How to Use
+<p align="center">
+  <a href="https://raw.githubusercontent.com/YOUR-USERNAME/9N-Discord/main/9N%20Discord%201.0.0.js">
+    <img src="https://img.shields.io/badge/INSTALL%20SCRIPT-9N%20DISCORD-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Install 9N Discord">
+  </a>
+</p>
 
-### 1. Select Your Target
+Tampermonkey should open the userscript installation page. Review the script and click **Install**.
 
-Open the Target section and configure:
+### Step 3 — Open Discord
 
-- Author ID
-- Server ID
-- Channel ID
+1. Open Discord in your browser.
+2. Make sure Tampermonkey is enabled.
+3. Open the userscript dashboard to confirm that 9N Discord is installed.
+4. Open the script interface and review its settings before using it.
 
-Use the built-in buttons to automatically detect your current account and channel information.
+That's it!
 
-### 2. Configure Filters
+### Manual Installation
 
-Customize which messages should be selected:
+If the installation button doesn't work:
 
-- Message content
-- Regular expressions
-- Links
-- Attachments
-- Pinned messages
+1. Open the [9N Discord JavaScript file](https://github.com/YOUR-USERNAME/9N-Discord/blob/main/9N%20Discord%201.0.0.js).
+2. Download the file.
+3. Open the Tampermonkey dashboard.
+4. Create a new script.
+5. Paste the script contents into the editor.
+6. Save it and enable the script.
 
-### 3. Define a Message Range
+## 🖥️ Preview
 
-Specify the messages you want to target using:
+<p align="center">
+  <em>Screenshots coming soon.</em>
+</p>
 
-- Message IDs
-- Start and end dates
-- Interactive message selection
+<!-- Add screenshots to the assets folder and uncomment these lines:
+<p align="center">
+  <img src="assets/preview-main.png" width="85%" alt="Main interface">
+</p>
+<p align="center">
+  <img src="assets/preview-filters.png" width="85%" alt="Advanced filters">
+</p>
+-->
 
-### 4. Start Cleanup
+## ⚠️ Important Security & Usage Notice
 
-Click **Delete messages** to begin.
-
-Review the confirmation preview before allowing the deletion process to continue.
-
-You can monitor the operation through the live log and progress indicator.
-
-### 5. Stop Whenever You Want
-
-Use the Stop button to interrupt an ongoing operation.
-
----
-
-## 🔐 Security & Privacy
-
-9N Discord is provided as a userscript that runs in your browser while using Discord Web.
-
-**Important security considerations:**
-
-- Your Discord authorization token is sensitive account information.
-- Never share your token with anyone.
-- Never upload your token or account credentials to GitHub.
 - Review the source code before installing or running the script.
-- Only use the tool with accounts and messages you are authorized to manage.
+- Never share your Discord authentication token with anyone.
+- Never post screenshots or logs containing authentication credentials or private information.
+- Message deletion may be permanent and cannot necessarily be undone.
+- Use the tool only on accounts and content you are authorized to manage.
+- This is an independent community project and is not affiliated with or endorsed by Discord.
+- Users are responsible for complying with Discord's Terms of Service and applicable rules.
 
-The script accesses Discord's authenticated browser session to perform its operations. Do not treat this as an officially supported Discord integration.
+## 🛠️ Compatibility
 
----
+- A supported desktop browser
+- Tampermonkey
+- Discord Web
 
-## ⚠️ Important Notes
-
-- This project is not affiliated with or endorsed by Discord.
-- Deletion is potentially irreversible.
-- Discord API rate limits may affect operation speed.
-- Some messages may not be eligible for deletion.
-- Discord interface or API changes may affect compatibility.
-- Use this project responsibly and comply with Discord's applicable terms and policies.
-
-Always review the confirmation preview before proceeding.
-
----
-
-## 🧩 Compatibility
-
-| Component | Support |
-|---|---|
-| Discord Web | Supported target |
-| Tampermonkey | Userscript manager |
-| Desktop browsers | Intended environment |
-| Mobile browsers | Not guaranteed |
-| Discord Desktop App | Not supported |
-
----
+Compatibility may change as Discord and browser APIs evolve.
 
 ## 🤝 Contributing
 
 Contributions, suggestions, and bug reports are welcome!
 
-1. Fork this repository.
-2. Create a feature branch.
-3. Make your changes.
-4. Submit a Pull Request.
-
-For bugs and feature requests, open an Issue.
-
----
+If you find an issue, please open a GitHub Issue with:
+- A clear description of the problem
+- Steps to reproduce it
+- Browser and version
+- Screenshots with all sensitive information removed
 
 ## 📜 License
 
-Distributed under the MIT License.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
-See [LICENSE](LICENSE) for more information.
-
----
-
-## 👨‍💻 Author
+## 👤 Author
 
 **adler9n**
-
-GitHub: [@adler9n](https://github.com/adler9n)
 
 ---
 
 <p align="center">
-  <b>9N Discord</b><br>
-  Take control. Clean smarter.
-  <br><br>
-  Made with ❤️ for the Discord community.
+  <strong>9N Discord</strong><br>
+  <em>Built for better message management.</em>
 </p>
