@@ -83,6 +83,6 @@
 
 <div align="center">
 
-[Undiscord (original project)](https://github.com/victornpb/undiscord) • [Report an issue](https://github.com/adler9n/9N-Discord/issues) • [MIT License](LICENSE)
+• [Report an issue](https://github.com/adler9n/9N-Discord/issues) • [MIT License](LICENSE)
 
 </div>
